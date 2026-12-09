@@ -1,0 +1,657 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Northern CS Ltd</title>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="admin.js" defer></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="login-section">
+
+        <div class="login-card">
+
+            <div class="brand-logo">
+                <div class="logo-box">N<span>CS</span></div>
+                <div>
+                    <h2>NORTHERN <span>CS LTD</span></h2>
+                    <p>CATERING SUPPLIER & DISTRIBUTOR</p>
+                </div>
+            </div>
+
+            <div class="login-heading">
+                <h1>Welcome Back</h1>
+                <p>Sign in to manage your business website.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter administrator email"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button type="submit" id="loginButton" class="primary-button">
+                    Sign In
+                </button>
+
+                <p id="loginMessage" class="message"></p>
+
+            </form>
+
+            <a href="index.html" class="back-link">
+                ← Back to Website
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="adminDashboard" class="admin-layout" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="logo-box">N<span>CS</span></div>
+
+                <div>
+                    <h2>NORTHERN <span>CS LTD</span></h2>
+                    <p>ADMINISTRATION</p>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <button class="menu-item active" data-section="dashboard">
+                    <span>▦</span> Dashboard
+                </button>
+
+                <button class="menu-item" data-section="products">
+                    <span>▤</span> Products
+                </button>
+
+                <a class="menu-item" href="admin-offers.html" style="display:block;text-decoration:none">
+                    <span>％</span> Offers Management ↗
+                </a>
+
+                <button class="menu-item" data-section="categories">
+                    <span>▣</span> Categories
+                </button>
+
+                <p class="menu-heading">WEBSITE MANAGEMENT</p>
+
+                <button class="menu-item" data-section="settings">
+                    <span>⚙</span> Website Settings
+                </button>
+
+                <button class="menu-item" data-section="faqs">
+                    <span>✦</span> Chatbot FAQs
+                </button>
+
+                <button class="menu-item" data-section="enquiries">
+                    <span>✉</span> Customer Enquiries
+                </button>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <a href="index.html" target="_blank">
+                    ↗ View Website
+                </a>
+
+                <button id="logoutButton" class="logout-button">
+                    ⇥ Sign Out
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p>Manage your Northern CS business website.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">N</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small id="adminEmail">Admin Account</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD SECTION -->
+            <section id="section-dashboard" class="content-section">
+
+                <div class="welcome-banner">
+                    <div>
+                        <p>ADMINISTRATION PANEL</p>
+                        <h2>Welcome to Northern CS Ltd</h2>
+                        <span>Manage your products, website content and enquiries.</span>
+                    </div>
+                    <div class="welcome-symbol">NCS</div>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Products</p>
+                        <h2 id="totalProducts">0</h2>
+                        <span>Products in catalogue</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Categories</p>
+                        <h2 id="totalCategories">0</h2>
+                        <span>Product categories</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Customer Enquiries</p>
+                        <h2 id="totalEnquiries">0</h2>
+                        <span>Received enquiries</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Active FAQs</p>
+                        <h2 id="totalFaqs">0</h2>
+                        <span>Chatbot questions</span>
+                    </div>
+
+                </div>
+
+
+                <div class="panel-card">
+                    <h3>Quick Actions</h3>
+
+                    <div class="quick-actions">
+
+                        <button data-section="products">
+                            + Manage Products
+                        </button>
+
+                        <button data-section="categories">
+                            + Manage Categories
+                        </button>
+
+                        <button data-section="faqs">
+                            + Manage FAQs
+                        </button>
+
+                        <button data-section="enquiries">
+                            View Enquiries
+                        </button>
+
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PRODUCTS SECTION -->
+            <section id="section-products" class="content-section" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Product Management</h2>
+                        <p>Add, update and manage your catering products.</p>
+                    </div>
+
+                    <button id="addProductButton" class="primary-button">
+                        + Add Product
+                    </button>
+                </div>
+
+
+                <div class="panel-card">
+
+                    <div class="table-toolbar">
+
+                        <input
+                            type="search"
+                            id="productSearch"
+                            placeholder="Search products..."
+                        >
+
+                        <select id="productCategoryFilter">
+                            <option value="">All Categories</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Pack Size</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="productsTableBody">
+                                <tr>
+                                    <td colspan="6">Products will load here.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CATEGORIES SECTION -->
+            <section id="section-categories" class="content-section" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Category Management</h2>
+                        <p>Manage your product categories.</p>
+                    </div>
+
+                    <button id="addCategoryButton" class="primary-button">
+                        + Add Category
+                    </button>
+                </div>
+
+
+                <div class="panel-card">
+
+                    <div class="table-responsive">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Category Name</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="categoriesTableBody">
+                                <tr>
+                                    <td colspan="3">Categories will load here.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEBSITE SETTINGS SECTION -->
+            <section id="section-settings" class="content-section" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Website Settings</h2>
+                        <p>Edit your company information and homepage content.</p>
+                    </div>
+                </div>
+
+
+                <div class="panel-card">
+
+                    <form id="settingsForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label>Company Name</label>
+                                <input type="text" id="settingCompanyName">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Primary Phone</label>
+                                <input type="text" id="settingPhonePrimary">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Secondary Phone</label>
+                                <input type="text" id="settingPhoneSecondary">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Contact Names</label>
+                                <input type="text" id="settingContactNames">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Business Address</label>
+                                <textarea id="settingAddress"></textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Homepage Heading</label>
+                                <input type="text" id="settingHeroTitle">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Homepage Description</label>
+                                <textarea id="settingHeroText"></textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>About Us Description</label>
+                                <textarea id="settingAboutText"></textarea>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Save Website Settings
+                        </button>
+
+                        <p id="settingsMessage" class="message"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- FAQ SECTION -->
+            <section id="section-faqs" class="content-section" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Chatbot FAQs</h2>
+                        <p>Manage the questions and answers shown by your website chatbot.</p>
+                    </div>
+
+                    <button id="addFaqButton" class="primary-button">
+                        + Add FAQ
+                    </button>
+                </div>
+
+
+                <div class="panel-card">
+
+                    <div class="table-responsive">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Question</th>
+                                    <th>Answer</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="faqsTableBody">
+                                <tr>
+                                    <td colspan="4">FAQs will load here.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENQUIRIES SECTION -->
+            <section id="section-enquiries" class="content-section" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Customer Enquiries</h2>
+                        <p>View and manage customer enquiries.</p>
+                    </div>
+                </div>
+
+
+                <div class="panel-card">
+
+                    <div class="table-responsive">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Phone</th>
+                                    <th>Message</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="enquiriesTableBody">
+                                <tr>
+                                    <td colspan="5">Enquiries will load here.</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="admin-footer">
+                © 2026 Northern CS Ltd. Administration Panel.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- PRODUCT MODAL -->
+    <div id="productModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <button class="modal-close" data-close="productModal">×</button>
+
+            <h2 id="productModalTitle">Add Product</h2>
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Subcategory / Product Group</label>
+                    <input type="text" id="productSubcategory" placeholder="e.g. Britvic, Ice Drinks, Cheese, Dairy">
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDescription"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Pack Size</label>
+                    <input type="text" id="productPackSize">
+                </div>
+
+                <div class="form-group">
+                    <label>Product Image</label>
+                    <input type="file" id="productImage" accept="image/png,image/jpeg,image/webp">
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="productPublished" checked>
+                        Publish Product
+                    </label>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Save Product
+                </button>
+
+                <p id="productMessage" class="message"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- CATEGORY MODAL -->
+    <div id="categoryModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <button class="modal-close" data-close="categoryModal">×</button>
+
+            <h2 id="categoryModalTitle">Add Category</h2>
+
+            <form id="categoryForm">
+
+                <input type="hidden" id="categoryId">
+
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Save Category
+                </button>
+
+                <p id="categoryMessage" class="message"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- FAQ MODAL -->
+    <div id="faqModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <button class="modal-close" data-close="faqModal">×</button>
+
+            <h2 id="faqModalTitle">Add FAQ</h2>
+
+            <form id="faqForm">
+
+                <input type="hidden" id="faqId">
+
+                <div class="form-group">
+                    <label>Question</label>
+                    <input type="text" id="faqQuestion" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Answer</label>
+                    <textarea id="faqAnswer" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Keywords</label>
+                    <input type="text" id="faqKeywords">
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="faqActive" checked>
+                        Active FAQ
+                    </label>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Save FAQ
+                </button>
+
+                <p id="faqMessage" class="message"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+</body>
+</html>
+```

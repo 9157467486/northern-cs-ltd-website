@@ -1,0 +1,22 @@
+LOCAL PRODUCT IMAGE PACK
+
+The following eight supplied/generated product images are now included under assets/products:
+- sindapac-650ml-hd.webp — packaging category visual (650 ml container and lid pack)
+- sindapac-500ml-hd.webp — additional packaging visual (500 ml container and lid pack)
+- sindapac-4oz-hd.webp — additional packaging visual (4 oz tubs and lids)
+- perfect-original-breading-12-5kg.webp — flour / cooking ingredients visual
+- tortilla-wraps-12-inch.webp — bakery / wraps visual
+- unity-vegetable-oil-20l.webp — oils visual
+- golden-wonder-frying-oil-20l.webp — oils visual
+- sabat-naan-bread.webp — bakery visual
+
+IMPORTANT PRODUCT MATCHING
+The supplied workbook was checked. It contains a clear matching row for:
+- S.F. Breading 12.5kg (Perfect) — code fl4b
+- Unity Oil 20ltrs — code na03
+- Nan bread / Naans — codes na01 and na01a (OCR spelling retained in workbook)
+- A650 container & lids (Majestic) x250 — code con02a (same broad packaging type, but the image depicts Sindapac branding, so use it as an illustrative category visual, not a verified exact brand photo).
+
+The workbook does not contain a clear exact row for Tortilla 12 inch, Sindapac 500ml HD, Sindapac 650ml HD, or Sindapac 4oz HD. These are included as supplied visuals but are not assigned to unrelated exact product records. The 500ml water rows are not linked to the 500ml container image.
+
+Catalogue images now use local files rather than the broken Unsplash URLs. If a local image is missing, a local warehouse placeholder is used. This means product imagery does not rely on the broken external image links.

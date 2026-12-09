@@ -1,0 +1,40 @@
+NORTHERN CS LTD WEBSITE — START HERE
+
+1. Extract this ZIP. Open the folder named northern-cs-cloud in VS Code.
+2. Open Terminal > New Terminal. Ensure terminal path ends in \northern-cs-cloud.
+3. Run: py -m http.server 8080
+4. Open http://127.0.0.1:8080
+5. Products: http://127.0.0.1:8080/products.html
+6. Become a customer: http://127.0.0.1:8080/become-customer.html
+7. About us: http://127.0.0.1:8080/about.html
+8. Admin page: http://127.0.0.1:8080/admin.html (requires an authorised Supabase admin login).
+
+IMPORTANT
+- Keep the terminal open while testing. Press Ctrl+C to stop the server.
+- config.js contains the Supabase project URL and public/publishable key. Never put a service-role or secret key in frontend files.
+- This project is a catalogue, not an online shop: no prices, cart, checkout or online payment. Customers call to enquire/order.
+- Customer registration saves applications as Pending in Supabase. Email notification to Yunus is NOT configured yet; it requires a secure server-side email provider/Edge Function.
+- The products page reads published products and active categories from Supabase. Product records and product photos must be added through the admin dashboard.
+- Do not rerun the original supabase.sql on the existing project. Use the existing-project migration only if its instructions match the current database; the customer_applications table was already created in the existing project during setup.
+- Before public launch, test forms, admin permissions, storage uploads, mobile layout, privacy notice and email notification.
+
+
+OFFERS PAGE + ADMIN OFFERS MANAGEMENT
+1. Open Supabase Dashboard > SQL Editor.
+2. Open offers-migration.sql from this project, copy all SQL, and run it once.
+3. The migration creates the offers table, public read access for active offers, admin-only management, and image upload policies for the existing product-images bucket.
+4. Open admin.html and sign in with an authorised admin account. Select “Offers Management” in the left menu.
+5. Search for a product already in the catalogue, select it, choose a discount percentage, and save.
+6. If it is not in the catalogue, tick the “not in catalogue” option, enter its name/description, upload an image, choose the percentage and save.
+7. Public offers appear on offers.html. The public page shows the discount percentage only; it does not show prices or checkout.
+
+PRODUCT MANAGEMENT
+The Products section in admin.html already supports searching, adding, editing, image uploads, publishing/hiding and deleting catalogue products. Category assignment is required. Keep the Supabase service-role key private; the website uses only the publishable/anon key.
+
+
+NEW PROFESSIONAL CATALOGUE UPDATE
+See PRODUCT-CATALOGUE-SETUP.txt and run professional-catalogue-migration.sql before testing the updated Products page.
+
+IMAGE FIX INCLUDED
+- Catalogue cards first use a product's uploaded Supabase image. If that URL is broken, they fall back to the matching supplied local product photo, then the local warehouse image. Broken remote Unsplash URLs will not leave blank image boxes.
+- Admin Offers product search uses the actual existing products schema (no assumed products.is_active column).

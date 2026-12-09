@@ -1,0 +1,40 @@
+NORTHERN CS LTD — PROFESSIONAL CATALOGUE UPDATE
+
+WHAT'S INCLUDED
+- Modern responsive product catalogue with black/gold styling, layered hero design and subtle 3D hover effects.
+- Main categories and subcategories based on the supplied "pdf website.xlsx" workbook.
+- 49 product entries taken from the workbook's populated product cells.
+- Category-level stock photography so categories such as Drinks, Packaging, Bakery, Burgers, Chips and Chilled have visual cards.
+- Search, category filters, subcategory filters and product detail popups.
+- Admin product editor now includes a Subcategory / Product Group field.
+- Admin sidebar includes Offers Management.
+- Existing Supabase authentication, product CRUD, offers and customer application features retained.
+
+IMPORTANT ABOUT PRODUCT IMAGES
+The supplied spreadsheet contains product names but no product photographs. The catalogue therefore uses generic category-level stock photographs from Unsplash image URLs, not verified photographs of every exact brand/SKU. Do not represent these as exact package images. Yasin/Yunus can replace each product's image with the correct product photograph from Admin > Products > Edit Product > Product Image. Use images the business owns or is licensed to use. Google Images results are often copyrighted; this build does not scrape or copy arbitrary Google images.
+
+INSTALLATION — DO THIS IN ORDER
+1. Make a backup of your current website folder and Supabase project.
+2. Extract this ZIP. Open the "northern-cs-cloud" folder in VS Code.
+3. Open Supabase Dashboard > SQL Editor.
+4. Open professional-catalogue-migration.sql from this folder, copy all SQL, paste into SQL Editor and Run.
+   - This adds the products.subcategory field and category image field.
+   - It seeds the category structure and the 49 named products from the workbook.
+   - Existing product image URLs are preserved where present.
+5. If the Offers feature has not already been installed, run offers-migration.sql as well.
+6. Confirm config.js still contains your existing Supabase project URL and publishable key. Do not replace it with a service-role key.
+7. Run locally from this folder: py -m http.server 8080
+8. Open http://127.0.0.1:8080 and check Home, Products, Offers and Admin.
+9. Open http://127.0.0.1:8080/admin.html. Sign in using the authorised admin account.
+10. In Admin > Products, add/edit products, choose category, enter subcategory, description, pack size and upload a product image. Publish or hide products as required.
+11. Open Admin > Offers Management to add discounts by percentage. No selling prices are displayed.
+12. When local checks pass, deploy the full folder to your existing Vercel project and test the live domain.
+
+PRODUCT DATA NOTE
+Only product names actually present in the supplied workbook were seeded. Categories with no product names in that workbook are included as category headings but will remain empty until the admin adds products. Product spellings are retained from the workbook and can be corrected in the admin dashboard.
+
+SECURITY
+- Never expose the Supabase service-role/secret key in config.js or browser JavaScript.
+- Admin permissions depend on the existing Supabase profiles role being "admin".
+- If an admin cannot sign in, verify the profile role and RLS policies in Supabase.
+- Image upload requires the product-images public bucket and admin storage policies.

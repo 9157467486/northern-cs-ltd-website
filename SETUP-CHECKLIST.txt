@@ -1,0 +1,22 @@
+NORTHERN CS LTD — CLOUD LAUNCH CHECKLIST
+
+[ ] Create Supabase project
+[ ] Run supabase.sql
+[ ] Copy Supabase Project URL and anon/publishable key into config.js
+[ ] Create individual Supabase Auth accounts for Yasin and Yunus
+[ ] Add each Auth user UUID to public.user_roles as role=admin
+[ ] Test admin login
+[ ] Upload approved logo and company images
+[ ] Add real products, descriptions, brands, pack sizes and photographs
+[ ] Confirm no prices appear (the project intentionally has no price fields)
+[ ] Test product search and category filters on mobile
+[ ] Test phone links and enquiry form
+[ ] Review FAQ answers and chatbot behaviour
+[ ] Add privacy notice and configure spam protection
+[ ] Deploy static site to Vercel
+[ ] Connect the business domain and update Supabase allowed URLs
+[ ] Test production website and admin on phone and desktop
+[ ] Configure backups and test restore
+
+Business phone numbers in current draft: 01924 456200 / 07989 300996
+Business address in current draft: Unit 28 b, Wharf Street, Dewsbury, WF12 9AU

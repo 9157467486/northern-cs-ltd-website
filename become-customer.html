@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apply to become a Northern CS Ltd customer.">
+  <title>Become a Customer | Northern CS Ltd</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101010;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+    }
+    header {
+      padding: 22px 7%;
+      border-bottom: 1px solid #343434;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+    .brand {
+      font-family: Manrope, sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #d6a84f;
+      text-decoration: none;
+    }
+    .brand span { color: white; }
+    header a.back { color: #d6a84f; text-decoration: none; }
+    main {
+      width: min(760px, 92%);
+      margin: 55px auto;
+    }
+    .eyebrow {
+      color: #d6a84f;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    h1 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(32px, 6vw, 48px);
+      margin: 15px 0;
+    }
+    .intro {
+      color: #c5c5c5;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+    form {
+      background: #1a1a1a;
+      border: 1px solid #383838;
+      border-radius: 18px;
+      padding: clamp(20px, 5vw, 36px);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .field { margin-bottom: 20px; }
+    label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #494949;
+      border-radius: 9px;
+      background: #101010;
+      color: white;
+      font: inherit;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #d6a84f;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .full { grid-column: 1 / -1; }
+    button {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 9px;
+      background: #d6a84f;
+      color: #101010;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    #formStatus {
+      margin: 18px 0 0;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .success { color: #75d49a; }
+    .error { color: #ff9292; }
+    .note {
+      margin-top: 20px;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid #333;
+      color: #aaa;
+      font-size: 13px;
+    }
+    @media(max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .full { grid-column: auto; }
+      header { padding: 18px 5%; }
+      main { margin: 35px auto; }
+    }
+  </style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="index.html">NORTHERN <span>CS LTD</span></a>
+    <a class="back" href="index.html">← Back to website</a>
+  </header>
+
+  <main>
+    <div class="eyebrow">JOIN NORTHERN CS LTD</div>
+    <h1>Become a Customer</h1>
+    <p class="intro">
+      Thank you for your interest in Northern CS Ltd.
+      Complete the application below and our team will review
+      your details and contact you.
+    </p>
+
+    <form id="customerForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="full_name">Full name *</label>
+          <input id="full_name" name="full_name" required
+                 maxlength="120" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="email">Email address *</label>
+          <input id="email" name="email" type="email" required
+                 maxlength="254" autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number *</label>
+          <input id="phone" name="phone" type="tel" required
+                 maxlength="30" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="company_name">Company name *</label>
+          <input id="company_name" name="company_name" required
+                 maxlength="150" autocomplete="organization">
+        </div>
+
+        <div class="field">
+          <label for="enquiry_type">Enquiry type *</label>
+          <select id="enquiry_type" name="enquiry_type" required>
+            <option value="">Select enquiry type</option>
+            <option value="New customer account">New customer account</option>
+            <option value="Product enquiry">Product enquiry</option>
+            <option value="Wholesale supply">Wholesale supply</option>
+            <option value="Restaurant or takeaway">Restaurant or takeaway</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="postcode">Postcode *</label>
+          <input id="postcode" name="postcode" required
+                 maxlength="15" autocomplete="postal-code">
+        </div>
+
+        <div class="field full">
+          <label for="message">Message (optional)</label>
+          <textarea id="message" name="message" maxlength="2000"
+            placeholder="Tell us about your business or requirements..."></textarea>
+        </div>
+
+        <div class="field full">
+          <button id="submitButton" type="submit">
+            Submit Customer Application →
+          </button>
+          <p id="formStatus" role="status" aria-live="polite"></p>
+          <p class="note">
+            Your application will be reviewed by the Northern CS Ltd team.
+            Submitting this form does not automatically create an approved
+            customer account. We will contact you after reviewing your details.
+          </p>
+        </div>
+
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Northern CS Ltd. All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    const form = document.getElementById("customerForm");
+    const button = document.getElementById("submitButton");
+    const status = document.getElementById("formStatus");
+
+    const config = window.NCS_CONFIG || {};
+    const configured =
+      config.SUPABASE_URL &&
+      !config.SUPABASE_URL.includes("YOUR-PROJECT") &&
+      config.SUPABASE_ANON_KEY &&
+      !config.SUPABASE_ANON_KEY.includes("YOUR_");
+
+    const db = configured && window.supabase
+      ? window.supabase.createClient(
+          config.SUPABASE_URL,
+          config.SUPABASE_ANON_KEY
+        )
+      : null;
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      status.className = "";
+      status.textContent = "";
+
+      if (!db) {
+        status.className = "error";
+        status.textContent =
+          "The application form is not connected yet. Please contact our team.";
+        return;
+      }
+
+      const data = new FormData(form);
+
+      const application = {
+        full_name: String(data.get("full_name")).trim(),
+        email: String(data.get("email")).trim().toLowerCase(),
+        phone: String(data.get("phone")).trim(),
+        company_name: String(data.get("company_name")).trim(),
+        enquiry_type: String(data.get("enquiry_type")),
+        postcode: String(data.get("postcode")).trim().toUpperCase(),
+        message: String(data.get("message") || "").trim(),
+        status: "pending"
+      };
+
+      if (!application.full_name ||
+          !application.email ||
+          !application.phone ||
+          !application.company_name ||
+          !application.enquiry_type ||
+          !application.postcode) {
+        status.className = "error";
+        status.textContent = "Please complete all required fields.";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Submitting...";
+
+      try {
+        const { error } = await db
+          .from("customer_applications")
+          .insert([application]);
+
+        if (error) throw error;
+
+        form.reset();
+        status.className = "success";
+        status.textContent =
+          "Thank you! Your application has been received. " +
+          "Our team will review it and contact you.";
+
+      } catch (error) {
+        console.error("Customer application error:", error);
+        status.className = "error";
+        status.textContent =
+          "We couldn't submit your application. Please try again or call 01924 456200.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Submit Customer Application →";
+      }
+    });
+  </script>
+</body>
+</html>
