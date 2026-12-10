@@ -265,20 +265,30 @@
 
 
     $("#logoutButton").addEventListener("click", async () => {
+        if (!confirm("Are you sure you want to sign out?")) return;
 
-        if (!confirm("Are you sure you want to sign out?")) {
-            return;
+        const button = $("#logoutButton");
+        const originalButtonMarkup = button.innerHTML;
+        button.disabled = true;
+        button.textContent = "Signing out...";
+
+        try {
+            const { error } = await db.auth.signOut();
+            if (error) throw error;
+
+            state.user = null;
+            $("#adminDashboard").hidden = true;
+            $("#loginSection").hidden = false;
+            $("#loginForm").reset();
+            showAuthView("login");
+            message($("#loginMessage"), "You have been signed out successfully.", "success");
+        } catch (error) {
+            console.error("Sign out failed:", error);
+            alert(error.message || "Unable to sign out. Please try again.");
+        } finally {
+            button.innerHTML = originalButtonMarkup;
+            button.disabled = false;
         }
-
-        await db.auth.signOut();
-
-        state.user = null;
-
-        $("#adminDashboard").hidden = true;
-        $("#loginSection").hidden = false;
-
-        $("#loginForm").reset();
-
     });
 
 
